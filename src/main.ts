@@ -100,8 +100,9 @@ const GridPlugin: SurfacePlugin<GridPortInfo> = {
 							type: 'number',
 							label: 'Fader/pot movement per rotate step',
 							description:
-								'As faders and pots move, they fire rotate left/right on their button (0-127 over full travel). ' +
-								'1 = every step. Higher = fewer, coarser steps, handy if things feel a bit twitchy.',
+								'As faders and pots move, they fire rotate left/right on their button, once per this many steps of 0-127 over full travel. ' +
+								'1 = every step (what the SQ Rebel fader presets need, so the level follows the fader smoothly). ' +
+								'Higher = fewer, coarser steps, handy if things feel a bit twitchy. 1 to 32, default 1.',
 							default: 1,
 							min: 1,
 							max: 32,
@@ -111,8 +112,9 @@ const GridPlugin: SurfacePlugin<GridPortInfo> = {
 							type: 'number',
 							label: 'Fader value update interval (ms)',
 							description:
-								"How often the fader/pot value variables update, at most. Don't worry, the final position always gets sent. " +
-								"Companion runs a variable trigger at most every 50 ms, so anything above 50 keeps its 'Rate limited' warning quiet. 0 = every change.",
+								"How often each fader/pot's value variable updates, at most, in ms. Don't worry, the final position always gets sent. " +
+								'0 = every change: use 0 when the fader\'s button actions read the value as they rotate (the SQ Rebel fader presets do), so the value is always there first. ' +
+								"For a variable-changed trigger instead, anything above 50 keeps Companion's 'Rate limited' warning quiet (it runs a trigger at most every 50 ms). 0 to 1000, default 60.",
 							default: 60,
 							min: 0,
 							max: 1000,

@@ -45,6 +45,27 @@ if b[4]~=71 then elseif b[5]==17 then CGH()elseif b[5]==16 and b[6]==X()and b[7]
 CGH()
 ```
 
+## Using faders and pots to drive something (a mixer level, say)
+
+A fader or pot gives Companion two things: rotate left/right on its button as it moves, and its position (0 to 127) as a value variable. To use the position in an action, link it to a custom variable:
+
+1. **Surface settings.** In **Surfaces**, open the Grid's settings. Set **Fader/pot movement per rotate step** to `1` (every step runs the button's actions) and **Fader value update interval (ms)** to `0` (the value is always up to date when they run).
+2. **Custom variables.** In **Variables > Custom variables**, add one per fader, e.g. `grid_fader_1_midi_value`, `grid_fader_2_midi_value` and so on.
+3. **Link them.** In the Grid's surface settings, each fader and pot has a value variable: pick its custom variable. Moving the fader now changes that variable (0 to 127).
+4. **Use it.** On the fader's button (with **Enable rotary actions** on), put an action on rotate left and rotate right that reads the value with an expression, e.g. `getVariable('custom', 'grid_fader_1_midi_value')`. (Or make a trigger on the variable changing, with the update interval at 60 or so.)
+
+### Worked example: SQ Rebel (Allen & Heath SQ)
+
+SQ Rebel has presets made for this, with pickup (the fader catches the desk level before it takes over), indents and an LED that shows where it's up to.
+
+1. Install **Allen & Heath SQ** (SQ Rebel) from the Rebels bundle and set up its connection to the desk.
+2. Do steps 1 to 3 above, naming the custom variables `grid_fader_N_midi_value`, numbered to match the SQ Rebel Grid slot each fader drives (fader 1 = slot 1, and so on). Want to drive a fader from your own channel and mix variables instead of a Grid slot? Add `grid_fader_N_midi_channel` and `grid_fader_N_midi_mix` too: the presets already read them when the Grid slot is set to "None".
+3. In **Presets > Allen & Heath SQ**, the **Intech Grid** sections run left to right as Grid slot 1, 2 and so on. Drop **fader with pickup** on each fader's button, and **pick channel and mix** (or **pick menu**) on an encoder to choose what that fader drives. Endless encoders can take **rotary level**.
+4. On each fader button, the rotate right action is a copy headed "Delete this action and replace with Button: Trigger rotate". Swap it for **internal: Button: Trigger rotate** with location `$(this:page)/$(this:row)/$(this:column)` and amount `-1` (Companion won't let a preset carry that), so the level action lives in one place.
+5. Move a fader: the button shows the channel, mix and level, and the LED shows the pickup state (white flashing below the desk level, white pulsing above, purple flashing while it catches, solid purple once it's yours).
+
+SQ Rebel's help has the rest: pickup, indents, the pick menu and the LED looks.
+
 ## Linking with a Stream Deck
 
 Want the Grid and a Stream Deck on the same page together? Put both in the same **surface group** in Companion's Surfaces tab. Done.
